@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171713"><meta name="description" content="A thoughtfully prepared dining menu.">
+<title>The Dining Room — Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#f7f1e7;--muted:#b8ad9c;--gold:#d5b477;--gold2:#a98750;--bg:#171713;--panel:#22221c;--line:#39372d}
+*{box-sizing:border-box}html{min-height:100%;background:var(--bg)}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#3b3427 0%,#171713 56%);color:var(--ink);font-family:'DM Sans',sans-serif;min-height:100vh}
+.shell{width:min(1160px,100%);margin:auto;padding:clamp(20px,4vw,52px) clamp(18px,4vw,54px) 32px}
+header{text-align:center;padding:8px 0 26px}.eyebrow{font-size:10px;letter-spacing:.34em;color:var(--gold);font-weight:700;text-transform:uppercase}
+h1{font:600 clamp(38px,6vw,66px)/1.05 'Playfair Display',serif;letter-spacing:.015em;margin:13px 0 10px}.subtitle{font-size:12px;letter-spacing:.19em;text-transform:uppercase;color:var(--muted)}
+.ornament{display:flex;align-items:center;justify-content:center;gap:12px;margin:22px auto 0;color:var(--gold)}.ornament:before,.ornament:after{content:"";width:68px;height:1px;background:linear-gradient(90deg,transparent,var(--gold2))}.ornament:after{transform:rotate(180deg)}
+.tabs{display:flex;justify-content:center;gap:8px;margin:0 auto 30px;padding:7px;border:1px solid var(--line);border-radius:999px;width:max-content;max-width:100%;background:#1b1b16}
+.tab{border:0;background:transparent;color:var(--muted);padding:13px clamp(18px,3vw,34px);border-radius:999px;font:600 12px 'DM Sans';letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:.25s}
+.tab:hover{color:var(--ink)}.tab[aria-selected=true]{background:var(--gold);color:#201b12;box-shadow:0 5px 18px #0005}
+.section-head{text-align:center;margin:0 0 23px}.section-head h2{font:600 clamp(27px,4vw,38px) 'Playfair Display';margin:0 0 7px}.section-head p{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0}
+.menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.dish{position:relative;overflow:hidden;border:1px solid #ffffff12;border-radius:13px;background:var(--panel);min-height:205px;isolation:isolate;animation:rise .42s both}
+.dish img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .65s cubic-bezier(.2,.7,.2,1);filter:saturate(.78)}
+.dish:hover img{transform:scale(1.06)}.dish:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#11110ef2 0%,#11110e80 48%,#11110e08 100%)}
+.dish-copy{position:absolute;left:19px;right:15px;bottom:17px}.dish-kicker{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}.dish h3{font:600 22px 'Playfair Display';margin:0;text-shadow:0 2px 10px #0008}
+.dish-number{position:absolute;top:14px;left:16px;color:#fff9;font-size:10px;letter-spacing:.15em}
+.empty-image{background:linear-gradient(145deg,#4b4030,#24231c 70%)}.empty-image img{opacity:.65}
+footer{text-align:center;color:#887f70;font-size:10px;letter-spacing:.2em;text-transform:uppercase;margin:36px 0 0}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dish{min-height:190px}.tabs{gap:2px}.tab{padding:12px 16px;font-size:10px}}
+@media(max-width:460px){.shell{padding:23px 14px}.menu-grid{gap:10px}.dish{min-height:165px;border-radius:10px}.dish-copy{left:13px;bottom:13px}.dish h3{font-size:18px}.tab{padding:11px 12px;font-size:9px;letter-spacing:.08em}.tabs{margin-bottom:25px}}
+@media(orientation:landscape) and (min-width:700px){.shell{padding-top:24px}.header{padding-bottom:15px}.dish{min-height:190px}.menu-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header>
+<div class="eyebrow">A little something for every appetite</div>
+<h1>The Dining Room</h1>
+<div class="subtitle">Our food menu</div>
+<div class="ornament">✦</div>
+</header>
+<nav class="tabs" role="tablist" aria-label="Menu categories">
+<button class="tab" role="tab" id="tab-snacks" aria-controls="menu-panel" aria-selected="true" data-tab="snacks">Snacks</button>
+<button class="tab" role="tab" id="tab-main" aria-controls="menu-panel" aria-selected="false" data-tab="main">Main Course</button>
+<button class="tab" role="tab" id="tab-dessert" aria-controls="menu-panel" aria-selected="false" data-tab="dessert">Dessert</button>
+</nav>
+<section id="menu-panel" role="tabpanel" aria-live="polite">
+<div class="section-head"><h2 id="section-title">Snacks</h2><p id="section-subtitle">Small plates · Big flavours</p></div>
+<div class="menu-grid" id="menu-grid"></div>
+</section>
+<footer>Made to be savoured <span style="color:var(--gold)">✦</span></footer>
+</main>
+<script>
+const menus={
+ snacks:{subtitle:"Small plates · Big flavours",items:[
+  ["Dal Vada","Crisp lentil fritters","photo-1601050690597-df0568f70950"],
+  ["Fish Tikka","Chargrilled & full of flavour","photo-1519708227418-c8fd9a32b7a2"],
+  ["Salad","Fresh, crisp & vibrant","photo-1512621776951-a57141f2eefd"],
+  ["Peanut Masala","A tangy, crunchy classic","photo-1599599810694-b5ac4ddf6f9a"],
+  ["Chips & Dip","Golden crunch, creamy dip","photo-1573080496219-bb080dd4f877"]
+ ]},
+ main:{subtitle:"Comforting favourites · Served fresh",items:[
+  ["Yellow Daal","Slow-cooked homestyle lentils","photo-1546833999-b9f581a1996d"],
+  ["Matar Paneer","Paneer & green peas in rich gravy","photo-1631452180519-c014fe946bc7"],
+  ["Mushrooms","A savoury seasonal preparation","photo-1504545102780-26774c1bb073"],
+  ["Mutton Korma","A rich, slow-cooked classic","photo-1603894584373-5ac82b2ae398"],
+  ["Rice","Steamed & fluffy","photo-1516684732162-798a0062be99"],
+  ["Paratha","Golden, flaky & warm","photo-1626200419199-391ae4be7a41"],
+  ["Roti","Freshly made Indian flatbread","photo-1610192244261-3f33de3f55e4"]
+ ]},
+ dessert:{subtitle:"A sweet finish · Always room for dessert",items:[
+  ["Gulab Jamun","Soft, syrup-soaked indulgence","photo-1666190092159-1f3bca4f1c3a"]
+ ]}
+};
+const grid=document.getElementById('menu-grid'),title=document.getElementById('section-title'),subtitle=document.getElementById('section-subtitle');
+function showMenu(key){
+ const menu=menus[key];title.textContent=key==='main'?'Main Course':key[0].toUpperCase()+key.slice(1);subtitle.textContent=menu.subtitle;
+ grid.innerHTML=menu.items.map(([name,desc,photo],i)=>`<article class="dish" style="animation-delay:${i*55}ms"><img src="https://images.unsplash.com/${photo}?auto=format&fit=crop&w=760&q=82" alt="" loading="lazy"><span class="dish-number">0${i+1}</span><div class="dish-copy"><div class="dish-kicker">${desc}</div><h3>${name}</h3></div></article>`).join('');
+ document.querySelectorAll('.tab').forEach(btn=>{const active=btn.dataset.tab===key;btn.setAttribute('aria-selected',String(active));btn.tabIndex=active?0:-1});
+}
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>showMenu(btn.dataset.tab)));
+document.querySelector('.tabs').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;const tabs=[...document.querySelectorAll('.tab')],i=tabs.indexOf(document.activeElement),next=(i+(e.key==='ArrowRight'?1:2))%3;tabs[next].focus();tabs[next].click()});
+showMenu('snacks');
+</script>
+</body></html>
