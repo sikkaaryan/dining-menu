@@ -2,184 +2,100 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#17140f"><meta name="description" content="Explore our freshly prepared snacks, main course and desserts.">
+<meta name="theme-color" content="#17140f"><meta name="description" content="The Dining Room — good food, good company.">
 <title>The Dining Room | Food Menu</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--cream:#f4eee3;--muted:#c7bca9;--gold:#d9b879;--gold-dark:#a9844c;--night:#17140f;--panel:#211d17;--line:#ffffff20}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--night);color:var(--cream);font-family:'DM Sans',sans-serif}body{min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#51412b 0%,#211b13 38%,#15130f 78%)}
+:root{--cream:#f4eee3;--muted:#c7bca9;--gold:#d9b879;--night:#17140f;--panel:#211d17}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--night);color:var(--cream);font-family:'DM Sans',sans-serif}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#51412b 0%,#211b13 38%,#15130f 78%)}
 .page{width:min(1440px,100%);margin:auto;padding:clamp(18px,3vw,42px) clamp(16px,4vw,58px) 24px}
-.masthead{text-align:center;position:relative;padding:4px 0 24px}.overline{font-size:10px;font-weight:700;letter-spacing:.38em;text-transform:uppercase;color:var(--gold)}
-h1{font:600 clamp(42px,6vw,76px)/1.02 'Playfair Display',serif;letter-spacing:.01em;margin:12px 0 9px}.tagline{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
-.rule{display:flex;align-items:center;justify-content:center;gap:12px;margin:18px auto 0;color:var(--gold);font-size:12px}.rule:before,.rule:after{content:"";height:1px;width:70px;background:linear-gradient(90deg,transparent,var(--gold-dark))}
-.tabs{display:flex;justify-content:center;gap:5px;margin:0 auto 26px;padding:6px;border:1px solid #d9b87945;border-radius:999px;width:max-content;max-width:100%;background:#110f0b99;backdrop-filter:blur(12px)}
-.tab{border:0;background:transparent;color:#c8bca9;padding:13px clamp(18px,3.2vw,38px);border-radius:999px;font:600 11px 'DM Sans';letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:all .25s}
-.tab:hover{color:white}.tab[aria-selected=true]{background:linear-gradient(135deg,#e5c98f,#b18b51);color:#21190e;box-shadow:0 5px 20px #0005}
-.intro{display:grid;grid-template-columns:1.1fr .9fr;min-height:180px;overflow:hidden;border:1px solid #ffffff20;border-radius:18px;background:#211c15;margin-bottom:28px;box-shadow:0 20px 60px #0003}
-.intro-copy{padding:clamp(22px,4vw,42px);display:flex;flex-direction:column;justify-content:center}.intro-kicker{color:var(--gold);font-size:9px;letter-spacing:.28em;text-transform:uppercase;font-weight:700}.intro h2{font:600 clamp(28px,4vw,45px)/1.1 'Playfair Display';margin:10px 0 8px}.intro p{color:var(--muted);font-size:13px;line-height:1.6;margin:0;max-width:430px}
-.intro-photo{min-height:180px;position:relative}.intro-photo img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;filter:saturate(.82)}.intro-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#211c15 0%,transparent 45%),linear-gradient(0deg,#17140f22,#17140f00)}
-.section-title{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:0 2px 16px}.section-title h3{font:600 clamp(25px,3vw,34px) 'Playfair Display';margin:0}.section-title span{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.dish{position:relative;min-height:230px;aspect-ratio:1.18/1;border-radius:14px;overflow:hidden;background:#2a241b;border:1px solid #ffffff1b;isolation:isolate;box-shadow:0 12px 30px #0002;animation:appear .42s both}
-.dish img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .7s cubic-bezier(.2,.7,.2,1);filter:saturate(.9) contrast(1.02)}
-.dish:hover img{transform:scale(1.07)}.dish:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#100e0bf2 0%,#100e0b82 40%,#100e0b05 76%)}
-.dish-top{position:absolute;top:13px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:center}.dish-index{font-size:9px;letter-spacing:.16em;color:#fff;background:#0f0d0a75;border:1px solid #ffffff40;border-radius:30px;padding:6px 9px;backdrop-filter:blur(8px)}.spark{color:var(--gold);font-size:13px;text-shadow:0 2px 8px #000}
-.dish-copy{position:absolute;left:17px;right:14px;bottom:17px}.dish-note{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}.dish h4{font:600 clamp(19px,2vw,25px)/1.12 'Playfair Display';margin:0;text-shadow:0 2px 12px #0009}
-.awake-control{display:flex;justify-content:center;align-items:center;gap:10px;margin:0 auto 14px;flex-wrap:wrap}
-.awake-btn{border:1px solid #d9b87980;background:#211c15;color:var(--cream);border-radius:999px;padding:10px 18px;font:600 10px 'DM Sans';letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
-.awake-btn[aria-pressed=true]{background:linear-gradient(135deg,#e5c98f,#b18b51);color:#21190e}
-.awake-status{font-size:9px;color:var(--muted);letter-spacing:.06em}
-@media(orientation:landscape) and (min-width:650px){.awake-control{margin-bottom:7px}.awake-btn{padding:7px 14px;font-size:8px}.awake-status{font-size:8px}}
-.footer{text-align:center;color:#8d806c;font-size:9px;letter-spacing:.25em;text-transform:uppercase;margin:28px 0 0}.footer b{color:var(--gold);font-weight:400;padding:0 8px}
+.masthead{text-align:center;padding:4px 0 22px}.overline{font-size:10px;font-weight:700;letter-spacing:.38em;text-transform:uppercase;color:var(--gold)}
+h1{font:600 clamp(42px,6vw,76px)/1.02 'Playfair Display',serif;margin:12px 0 9px}.tagline{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+.rule{margin:16px auto 0;color:var(--gold);font-size:12px}.rule:before,.rule:after{content:"";display:inline-block;vertical-align:middle;height:1px;width:70px;margin:0 12px;background:linear-gradient(90deg,transparent,var(--gold))}
+.tabs{display:flex;justify-content:center;gap:5px;margin:0 auto 24px;padding:6px;border:1px solid #d9b87945;border-radius:999px;width:max-content;max-width:100%;background:#110f0b99}
+.tab{border:0;background:transparent;color:#c8bca9;padding:13px clamp(15px,2.8vw,34px);border-radius:999px;font:600 10px 'DM Sans';letter-spacing:.13em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+.tab[aria-selected=true]{background:linear-gradient(135deg,#e5c98f,#b18b51);color:#21190e;box-shadow:0 5px 20px #0005}
+.intro{display:grid;grid-template-columns:1.1fr .9fr;min-height:165px;overflow:hidden;border:1px solid #ffffff20;border-radius:18px;background:#211c15;margin-bottom:25px;box-shadow:0 20px 60px #0003}
+.intro-copy{padding:clamp(22px,4vw,40px);display:flex;flex-direction:column;justify-content:center}.intro-kicker{color:var(--gold);font-size:9px;letter-spacing:.28em;text-transform:uppercase;font-weight:700}
+.intro h2{font:600 clamp(28px,4vw,43px)/1.1 'Playfair Display';margin:10px 0 8px}.intro p{color:var(--muted);font-size:13px;line-height:1.6;margin:0;max-width:430px}
+.intro-photo{min-height:165px;position:relative}.intro-photo img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;filter:saturate(.86)}.intro-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#211c15 0%,transparent 45%)}
+.section-title{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:0 2px 15px}.section-title h3{font:600 clamp(25px,3vw,34px) 'Playfair Display';margin:0}.section-title span{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.dish{position:relative;min-height:220px;aspect-ratio:1.2/1;border-radius:14px;overflow:hidden;background:#2a241b;border:1px solid #ffffff1b;isolation:isolate;box-shadow:0 12px 30px #0002;animation:appear .42s both}
+.dish img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .7s cubic-bezier(.2,.7,.2,1);filter:saturate(.92) contrast(1.02)}
+.dish:hover img{transform:scale(1.06)}.dish:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#100e0bf2 0%,#100e0b82 43%,#100e0b05 78%)}
+.dish-top{position:absolute;top:12px;left:13px;right:13px;display:flex;justify-content:space-between}.dish-index{font-size:9px;letter-spacing:.16em;color:#fff;background:#0f0d0a75;border:1px solid #ffffff40;border-radius:30px;padding:6px 9px;backdrop-filter:blur(8px)}
+.dish-copy{position:absolute;left:16px;right:13px;bottom:16px}.dish-note{font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}.dish h4{font:600 clamp(19px,2vw,25px)/1.12 'Playfair Display';margin:0;text-shadow:0 2px 12px #0009}
+.footer{text-align:center;color:#8d806c;font-size:9px;letter-spacing:.25em;text-transform:uppercase;margin:25px 0 0}.footer b{color:var(--gold);font-weight:400;padding:0 8px}
 @keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.dish{min-height:200px}}
-@media(max-width:620px){.page{padding:22px 14px}.masthead{padding-bottom:19px}.tabs{margin-bottom:20px}.tab{padding:12px 15px;font-size:9px;letter-spacing:.1em}.intro{grid-template-columns:1fr}.intro-copy{padding:23px}.intro-photo{min-height:130px;order:-1}.intro-photo:after{background:linear-gradient(0deg,#211c15 0%,transparent 75%)}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dish{min-height:165px;aspect-ratio:1/1}.dish-copy{left:12px;bottom:13px}.dish h4{font-size:19px}.dish-note{font-size:8px}.section-title span{font-size:8px}}
-@media(orientation:landscape) and (min-width:700px){.page{padding-top:18px}.masthead{padding-bottom:16px}.intro{min-height:145px;margin-bottom:20px}.intro-photo{min-height:145px}.dish{min-height:185px;aspect-ratio:1.3/1}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-/* Landscape-first display layout: optimized for smart displays and rotated phones */
-@media (orientation:landscape) and (min-width:650px){
- html,body{width:100%;min-height:100%;overflow-x:hidden}
- .page{width:100%;max-width:none;padding:10px 26px 12px}
- .masthead{padding:0 0 10px}
- .overline{font-size:8px;letter-spacing:.32em}
- h1{font-size:clamp(30px,4.2vw,48px);margin:4px 0}
- .tagline{font-size:8px;letter-spacing:.22em}
- .rule{margin:7px auto 0}
- .tabs{margin:0 auto 12px;padding:4px}
- .tab{padding:9px 28px;font-size:9px}
- .intro{min-height:104px;max-height:104px;margin-bottom:13px;grid-template-columns:1.2fr .8fr}
- .intro-copy{padding:14px 24px}
- .intro-kicker{font-size:8px}
- .intro h2{font-size:clamp(22px,2.6vw,32px);margin:5px 0}
- .intro p{font-size:10px;line-height:1.4}
- .intro-photo{min-height:104px}
- .section-title{margin:0 2px 9px}
- .section-title h3{font-size:24px}
- .section-title span{font-size:8px}
- .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
- .dish{min-height:0;aspect-ratio:1.55/1;border-radius:10px}
- .dish-copy{left:12px;right:10px;bottom:11px}
- .dish-note{font-size:8px;margin-bottom:4px}
- .dish h4{font-size:clamp(16px,1.6vw,21px)}
- .dish-top{top:8px;left:9px;right:9px}
- .dish-index{font-size:8px;padding:4px 7px}
- .footer{margin-top:12px;font-size:8px}
-}
-@media (orientation:landscape) and (min-width:650px) and (max-height:520px){
- .page{padding:7px 20px}
- .masthead{padding-bottom:6px}
- h1{font-size:30px}
- .rule{display:none}
- .tabs{margin-bottom:8px}
- .intro{min-height:78px;max-height:78px;margin-bottom:9px}
- .intro-photo{min-height:78px}
- .intro-copy{padding:9px 18px}
- .intro h2{font-size:22px}
- .section-title{margin-bottom:6px}
- .dish{aspect-ratio:1.8/1}
- .dish h4{font-size:16px}
- .footer{margin-top:8px}
-}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.dish{min-height:190px}}
+@media(max-width:620px){.page{padding:22px 14px}.masthead{padding-bottom:18px}.tabs{margin-bottom:18px;gap:2px;padding:4px}.tab{padding:11px 12px;font-size:8px;letter-spacing:.08em}.intro{grid-template-columns:1fr}.intro-copy{padding:22px}.intro-photo{min-height:125px;order:-1}.intro-photo:after{background:linear-gradient(0deg,#211c15 0%,transparent 75%)}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dish{min-height:165px;aspect-ratio:1/1}.dish-copy{left:12px;bottom:13px}.dish h4{font-size:18px}.dish-note{font-size:8px}}
+@media(orientation:landscape) and (min-width:650px){.page{width:100%;max-width:none;padding:10px 26px 12px}.masthead{padding:0 0 10px}.overline{font-size:8px}h1{font-size:clamp(30px,4.2vw,48px);margin:4px 0}.tagline{font-size:8px}.rule{margin:7px auto 0}.tabs{margin:0 auto 12px;padding:4px}.tab{padding:9px 24px;font-size:9px}.intro{min-height:104px;max-height:104px;margin-bottom:13px}.intro-copy{padding:14px 24px}.intro-kicker{font-size:8px}.intro h2{font-size:clamp(22px,2.6vw,32px);margin:5px 0}.intro p{font-size:10px}.intro-photo{min-height:104px}.section-title{margin-bottom:9px}.section-title h3{font-size:24px}.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.dish{min-height:0;aspect-ratio:1.55/1;border-radius:10px}.dish-copy{left:12px;bottom:11px}.dish-note{font-size:8px;margin-bottom:4px}.dish h4{font-size:clamp(16px,1.6vw,21px)}.dish-top{top:8px;left:9px;right:9px}.dish-index{font-size:8px;padding:4px 7px}.footer{margin-top:12px;font-size:8px}}
+@media(orientation:landscape) and (min-width:650px) and (max-height:520px){.page{padding:7px 20px}.masthead{padding-bottom:6px}h1{font-size:30px}.rule{display:none}.tabs{margin-bottom:8px}.intro{min-height:78px;max-height:78px;margin-bottom:9px}.intro-photo{min-height:78px}.intro-copy{padding:9px 18px}.intro h2{font-size:22px}.section-title{margin-bottom:6px}.dish{aspect-ratio:1.8/1}.dish h4{font-size:16px}.footer{margin-top:8px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
-</style>
-</head>
+</style></head>
 <body><main class="page">
 <header class="masthead"><div class="overline">A little something for every appetite</div><h1>The Dining Room</h1><div class="tagline">Good food · Good company</div><div class="rule">✦</div></header>
 <nav class="tabs" role="tablist" aria-label="Menu categories">
-<button class="tab" role="tab" aria-controls="menu-panel" aria-selected="true" data-tab="snacks">Snacks</button>
+<button class="tab" role="tab" aria-controls="menu-panel" aria-selected="true" data-tab="starters">Starters</button>
 <button class="tab" role="tab" aria-controls="menu-panel" aria-selected="false" data-tab="main">Main Course</button>
-<button class="tab" role="tab" aria-controls="menu-panel" aria-selected="false" data-tab="dessert">Dessert</button>
+<button class="tab" role="tab" aria-controls="menu-panel" aria-selected="false" data-tab="sides">Accompaniments</button>
+<button class="tab" role="tab" aria-controls="menu-panel" aria-selected="false" data-tab="desserts">Desserts</button>
 </nav>
-<div class="awake-control"><button class="awake-btn" id="awake-toggle" type="button" aria-pressed="false">Keep Display Awake</button><span class="awake-status" id="awake-status" aria-live="polite">Optional experimental Echo Show mode</span></div>
 <section id="menu-panel" role="tabpanel" aria-live="polite">
-<div class="intro"><div class="intro-copy"><div class="intro-kicker">From our kitchen</div><h2 id="hero-title">A perfect start.</h2><p id="hero-copy">A selection of delicious bites, made for sharing and savouring.</p></div><div class="intro-photo"><img id="hero-image" src="https://images.unsplash.com/https://ik.imagekit.io/awwybhhmo/satellite_images/indian/blue/about_us/1.jpg?tr=w-2048?auto=format&fit=crop&w=1200&q=88" alt="A beautifully prepared table of food"></div></div>
-<div class="section-title"><h3 id="section-title">Snacks</h3><span id="section-count">05 selections</span></div><div class="grid" id="menu-grid"></div>
-</section>
-<footer class="footer">Prepared with care <b>✦</b> Served with warmth</footer>
-</main>
+<div class="intro"><div class="intro-copy"><div class="intro-kicker">From our kitchen</div><h2 id="hero-title">A perfect start.</h2><p id="hero-copy">A selection of delicious bites, made for sharing and savouring.</p></div><div class="intro-photo"><img id="hero-image" src="https://queensrestaurant.com/assets/img/blogs/97_Punjabi_cuisine_24.jpg" alt="Punjabi dishes served for the table"></div></div>
+<div class="section-title"><h3 id="section-title">Starters</h3><span id="section-count">06 selections</span></div><div class="grid" id="menu-grid"></div>
+</section><footer class="footer">Prepared with care <b>✦</b> Served with warmth</footer></main>
 <script>
+const photos={
+ feast:'https://d17df4wezm00f0.cloudfront.net/blog/best-indian-curry-recipes/hero.webp',
+ punjabi:'https://queensrestaurant.com/assets/img/blogs/97_Punjabi_cuisine_24.jpg',
+ spread:'https://tb-static.uber.com/prod/image-proc/processed_images/56568e6511b4e2ff71c3d08c266d94c8/fb86662148be855d931b37d6c1e5fcbe.jpeg',
+ curry:'https://shrisagar.com/assets/images/menu-list/north-indian-curry-menu-mob.webp',
+ thali:'https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy%2Cf_auto%2Cq_auto%2Cw_300%2Ch_300%2Cc_fit/FOOD_CATALOG/IMAGES/CMS/2025/5/23/3584725f-724b-43e3-877e-7ccfd7e75cdf_eb67453d-2e91-4e9c-940e-acd8bb4294fe.jpg',
+ paneer:'https://b.zmtcdn.com/data/pictures/1/1400171/0c3e57ac3b42cd1f0ed0e47d76c04138.jpg',
+ fish:'https://images.deliveryhero.io/image/talabat/MenuItems/Mutton_Korma638968056469207027.jpg',
+ gulab:'https://www.myindianproducts.com/images/travel/food/gulab-jamun-madhya-pradesh.webp',
+ roti:'https://nanikitchens.com/wp-content/uploads/2025/05/chapati-1.jpg',
+ rice:'https://assets.cookfood.net/product_410_8223.jpg',
+ paratha:'https://framerusercontent.com/images/DToGb12YVaeIvbMT4jCAE6Qu8z4.jpg?height=1080&width=1080',
+ salad:'https://freshggies.in/cdn/shop/files/Kachumber_Salad_Cuts_FGEXCCUT10_b0a5039d-b53c-4204-ba5a-07f902a529b5.webp?v=1745379744'
+};
 const menus={
- snacks:{hero:"A perfect start.",copy:"A selection of delicious bites, made for sharing and savouring.",heroPhoto:"https://ik.imagekit.io/awwybhhmo/satellite_images/indian/blue/about_us/1.jpg?tr=w-2048",items:[
- ["Sweet Corn Soup","A warm, comforting bowl","https://images.herzindagi.info/image/2020/Dec/sweet-corn-soup-healthy.jpg"],
- ["Dal Vada","Crisp lentil fritters","https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy%2Cf_auto%2Cq_auto%2Cw_300%2Ch_300%2Cc_fit/77e1a0e6283e63cd437c59a8944a3fb0"],
- ["Fish Tikka","Chargrilled favourite","https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy%2Cf_auto%2Cq_auto/FOOD_CATALOG/IMAGES/CMS/2024/8/23/39ffa2e2-10aa-47f3-8458-fa9cc3a66274_da1ad874-852b-457e-ad0e-cec4aea4f93f.jpg"],
- ["Salad","Fresh & vibrant","https://freshggies.in/cdn/shop/files/Kachumber_Salad_Cuts_FGEXCCUT10_b0a5039d-b53c-4204-ba5a-07f902a529b5.webp?v=1745379744"],
- ["Peanut Masala","A tangy, crunchy classic","https://b.zmtcdn.com/data/pictures/chains/6/20973036/8872c5d3c59f08cce855713d8522602f.jpg"],
- ["Chips & Dip","Golden crunch, creamy dip","https://www.rajabhogam.co.in/images/rajabogam/gallery/7.jpg"]
+ starters:{title:'Starters',hero:'A perfect start.',copy:'A selection of delicious bites, made for sharing and savouring.',photo:photos.punjabi,items:[
+ ['Dal-Palak Vada','Crisp lentil & spinach fritters',photos.punjabi],
+ ['Amritsari Fish Tikka','Punjabi-style spiced fish',photos.fish],
+ ['Chilli Chicken Dry','A bold, fiery favourite',photos.spread],
+ ['Chana Chaat','Tangy chickpeas with fresh crunch',photos.paneer],
+ ['Paneer Tikka','Smoky, tandoor-kissed paneer',photos.paneer],
+ ['Chips and Dip','A classic crunchy snack',photos.thali]
  ]},
- main:{hero:"The heart of the table.",copy:"Comforting favourites and hearty classics, made to bring everyone together.",heroPhoto:"https://ik.imagekit.io/awwybhhmo/satellite_images/indian/blue/about_us/1.jpg?tr=w-2048",items:[
- ["Yellow Daal","Slow-cooked homestyle lentils","https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy%2Cf_auto%2Cq_auto/FOOD_CATALOG/IMAGES/CMS/2026/1/28/27415f4f-7e67-4621-a7c4-ac4111e22427_8180d1f3-3d82-4443-b09b-a28a9608d88b.png_compressed"],
- ["Matar Paneer","Paneer & green peas in rich gravy","https://b.zmtcdn.com/data/dish_photos/612/00ef931de01b9009b469e83391bb7612.jpeg"],
- ["Mushrooms","A savoury seasonal preparation","https://shetkariwada.com/images/mushroom-masala.jpg"],
- ["Mutton Korma","A rich, slow-cooked classic","https://images.deliveryhero.io/image/talabat/MenuItems/Mutton_Korma638968056469207027.jpg"],
- ["Rice","Steamed & fluffy","https://assets.cookfood.net/product_410_8223.jpg"],
- ["Paratha","Golden & flaky","https://framerusercontent.com/images/DToGb12YVaeIvbMT4jCAE6Qu8z4.jpg?height=1080&width=1080"],
- ["Roti","Freshly made flatbread","https://nanikitchens.com/wp-content/uploads/2025/05/chapati-1.jpg"]
+ main:{title:'Main Course',hero:'The heart of the table.',copy:'Comforting favourites and hearty classics, made to bring everyone together.',photo:photos.feast,items:[
+ ['Rara Meat','Slow-cooked, robust & full of flavour',photos.feast],
+ ['Dal Makhni','Creamy black lentils, slow simmered',photos.curry],
+ ['Saag','A comforting seasonal green classic',photos.punjabi],
+ ['Gobhi Aloo','Homestyle cauliflower & potato',photos.spread],
+ ['Kadhi Paneer','A rich, comforting paneer curry',photos.curry]
  ]},
- dessert:{hero:"Save room for something sweet.",copy:"A little indulgence to finish your meal on the sweetest note.",heroPhoto:"photo-1488477181946-6428a0291777",items:[
- ["Gulab Jamun","Soft, syrup-soaked indulgence","https://www.myindianproducts.com/images/travel/food/gulab-jamun-madhya-pradesh.webp"]
+ sides:{title:'Accompaniments',hero:'The perfect companions.',copy:'Freshly prepared favourites to complete your meal.',photo:photos.thali,items:[
+ ['Rice','Steamed, fluffy & fragrant',photos.rice],
+ ['Roti','Freshly made Indian flatbread',photos.roti],
+ ['Malabar Paratha','Flaky, layered & golden',photos.paratha],
+ ['Salad','Fresh, crisp & colourful',photos.salad]
+ ]},
+ desserts:{title:'Desserts',hero:'A sweet finish.',copy:'A little indulgence to finish your meal on the sweetest note.',photo:photos.gulab,items:[
+ ['Gulab Jamun','Soft, syrup-soaked indulgence',photos.gulab],
+ ['Cake','A celebratory slice of something sweet',photos.thali]
  ]}
 };
 const grid=document.getElementById('menu-grid'),title=document.getElementById('section-title'),count=document.getElementById('section-count');
 const heroTitle=document.getElementById('hero-title'),heroCopy=document.getElementById('hero-copy'),heroImage=document.getElementById('hero-image');
-function photo(id,w=900){return id.startsWith('https://')?id:('https://images.unsplash.com/'+id+'?auto=format&fit=crop&w='+w+'&q=88')}
-function showMenu(key){
- const menu=menus[key];title.textContent=key==='main'?'Main Course':key[0].toUpperCase()+key.slice(1);count.textContent=String(menu.items.length).padStart(2,'0')+' selections';
- heroTitle.textContent=menu.hero;heroCopy.textContent=menu.copy;heroImage.src=photo(menu.heroPhoto,1300);
- grid.innerHTML=menu.items.map(([name,note,id],i)=>'<article class="dish" style="animation-delay:'+(i*55)+'ms"><img src="'+photo(id)+'" alt="'+name+'" loading="lazy"><div class="dish-top"><span class="dish-index">'+String(i+1).padStart(2,'0')+'</span><span class="spark">✦</span></div><div class="dish-copy"><div class="dish-note">'+note+'</div><h4>'+name+'</h4></div></article>').join('');
- document.querySelectorAll('.tab').forEach(btn=>{const active=btn.dataset.tab===key;btn.setAttribute('aria-selected',String(active));btn.tabIndex=active?0:-1});
-}
+function showMenu(key){const menu=menus[key];title.textContent=menu.title;count.textContent=String(menu.items.length).padStart(2,'0')+' selections';heroTitle.textContent=menu.hero;heroCopy.textContent=menu.copy;heroImage.src=menu.photo;
+grid.innerHTML=menu.items.map(([name,note,src],i)=>'<article class="dish" style="animation-delay:'+(i*55)+'ms"><img src="'+src+'" alt="'+name+'" loading="lazy" onerror="this.onerror=null;this.src=\''+photos.feast+'\'"><div class="dish-top"><span class="dish-index">'+String(i+1).padStart(2,'0')+'</span></div><div class="dish-copy"><div class="dish-note">'+note+'</div><h4>'+name+'</h4></div></article>').join('');
+document.querySelectorAll('.tab').forEach(btn=>{const active=btn.dataset.tab===key;btn.setAttribute('aria-selected',String(active));btn.tabIndex=active?0:-1});}
 document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>showMenu(btn.dataset.tab)));
-document.querySelector('.tabs').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;const tabs=[...document.querySelectorAll('.tab')],i=tabs.indexOf(document.activeElement),next=(i+(e.key==='ArrowRight'?1:2))%3;tabs[next].focus();tabs[next].click()});
-showMenu('snacks');
-
-// Optional Echo Show keep-awake experiment. Must be started by a direct tap.
-let wakeLock = null, audioContext = null, oscillator = null, audioGain = null;
-const awakeButton = document.getElementById('awake-toggle');
-const awakeStatus = document.getElementById('awake-status');
-async function startAwakeMode(){
-  try{
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if(AudioCtx){
-      audioContext = audioContext || new AudioCtx();
-      if(audioContext.state === 'suspended') await audioContext.resume();
-      if(!oscillator){
-        oscillator = audioContext.createOscillator();
-        audioGain = audioContext.createGain();
-        oscillator.type = 'sine';
-        oscillator.frequency.value = 110;
-        audioGain.gain.value = 0.00008;
-        oscillator.connect(audioGain);
-        audioGain.connect(audioContext.destination);
-        oscillator.start();
-      }
-    }
-    if('wakeLock' in navigator){
-      try{wakeLock = await navigator.wakeLock.request('screen');}catch(e){}
-    }
-    awakeButton.setAttribute('aria-pressed','true');
-    awakeButton.textContent = 'Keep Display Awake: ON';
-    awakeStatus.textContent = 'Awake mode active · may not prevent Silk timeout';
-  }catch(e){
-    awakeStatus.textContent = 'This browser blocked background audio or wake lock';
-  }
-}
-function stopAwakeMode(){
-  if(wakeLock){try{wakeLock.release()}catch(e){}wakeLock=null}
-  if(oscillator){try{oscillator.stop()}catch(e){}oscillator.disconnect();oscillator=null}
-  if(audioGain){audioGain.disconnect();audioGain=null}
-  awakeButton.setAttribute('aria-pressed','false');
-  awakeButton.textContent = 'Keep Display Awake';
-  awakeStatus.textContent = 'Awake mode off';
-}
-awakeButton.addEventListener('click',()=>{
-  if(awakeButton.getAttribute('aria-pressed')==='true') stopAwakeMode();
-  else startAwakeMode();
-});
-document.addEventListener('visibilitychange',async()=>{
-  if(document.visibilityState==='visible' && awakeButton.getAttribute('aria-pressed')==='true'){
-    if(audioContext && audioContext.state==='suspended'){try{await audioContext.resume()}catch(e){}}
-    if('wakeLock' in navigator && !wakeLock){try{wakeLock=await navigator.wakeLock.request('screen')}catch(e){}}
-  }
-});
+document.querySelector('.tabs').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;const tabs=[...document.querySelectorAll('.tab')],i=tabs.indexOf(document.activeElement),next=(i+(e.key==='ArrowRight'?1:3))%4;tabs[next].focus();tabs[next].click()});
+showMenu('starters');
 </script></body></html>
