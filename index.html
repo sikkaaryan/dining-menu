@@ -100,11 +100,11 @@ const menus={
  ['Refosk Red Wine','RED WINE','https://www.cantinadepra.com/wp-content/uploads/2025/07/vino-rosso-refosco-peduncolo-rosso-cantina-de-pra-341x1024.webp'],
  ['Thums Up','MIXER','https://spicedivine.ca/cdn/shop/products/Project--67_700x700.png?v=1687213708'],
  ['Tonic Water','SCHWEPPES · CAN','https://www.pngkey.com/png/detail/403-4035639_schweppes-tonic-water-can-330-ml-schweppes.png'],
- ['Soda','MIXER','https://images.deliveryhero.io/image/darkstores/nv-global-catalog/bd/65df5252-8a0c-4990-bdf8-57b142198e6d.jpg?height=480'],
- ['Water','MIXER','https://kro.outrolado.co/images/glass_water.png'],
- ['Sprite','MIXER','https://m.media-amazon.com/images/I/71f5DwXAbZL._SL1500_.jpg'],
- ['Diet Coke','MIXER','https://136957708.cdn6.editmysite.com/uploads/1/3/6/9/136957708/H4R6IT4MWG5HTWH4TCBBEMJH.jpeg'],
- ['Red Bull','ENERGY DRINK','https://m.media-amazon.com/images/I/51rvlyWROuL.jpg'],
+ ['Soda','MIXER · CAN','https://images.deliveryhero.io/image/darkstores/nv-global-catalog/bd/65df5252-8a0c-4990-bdf8-57b142198e6d.jpg?height=480'],
+ ['Water','MIXER · CAN','https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=900&q=85'],
+ ['Sprite','MIXER · CAN','https://m.media-amazon.com/images/I/71f5DwXAbZL._SL1500_.jpg'],
+ ['Diet Coke','MIXER · CAN','https://136957708.cdn6.editmysite.com/uploads/1/3/6/9/136957708/H4R6IT4MWG5HTWH4TCBBEMJH.jpeg'],
+ ['Red Bull','ENERGY DRINK · CAN','https://m.media-amazon.com/images/I/51rvlyWROuL.jpg'],
  ['Ginger Ale','SCHWEPPES · CAN','https://www.jiomart.com/images/product/original/rvvju1j8qm/schweppes-dry-ginger-ale-300-ml-product-images-orvvju1j8qm-p604889765-0-202309272058.jpg?im=Resize%3D%281000%2C1000%29'],
  ['Virgin Mojito','MOCKTAIL','https://orders.popskitchen.in/chinese/storage/sites/6/2024/09/image-33.png']
  ]}
@@ -113,7 +113,7 @@ const grid=document.getElementById('menu-grid'),title=document.getElementById('s
 const heroTitle=document.getElementById('hero-title'),heroCopy=document.getElementById('hero-copy'),heroImage=document.getElementById('hero-image');
 function showMenu(key){const menu=menus[key];title.textContent=menu.title;heroTitle.textContent=menu.hero;heroCopy.textContent=menu.copy;heroImage.src=menu.photo;
 if(menu.groups){const total=menu.groups.reduce((n,g)=>n+g[1].length,0);count.textContent=String(total).padStart(2,'0')+' selections';grid.className='drink-groups';grid.innerHTML=menu.groups.map(([group,items,image],i)=>'<section class="drink-category '+(group==='Mixers'?'mixers':'')+'" style="--drink-image:url(\''+image+'\');animation-delay:'+(i*65)+'ms"><div class="drink-content"><h4>'+group+'</h4><div class="drink-list">'+items.map(item=>'<div class="drink-item">'+item+'</div>').join('')+'</div></div></section>').join('');}
-else{count.textContent=String(menu.items.length).padStart(2,'0')+' selections';grid.className='grid';grid.innerHTML=menu.items.map(([name,note,src],i)=>'<article class="dish" style="animation-delay:'+(i*55)+'ms"><img src="'+src+'" alt="'+name+'" loading="lazy" onerror="this.onerror=null;'+(key==='drinks'?'this.style.display=\'none\'':'this.src=\''+photos.feast+'\'')+'"><div class="dish-top"><span class="dish-index">'+String(i+1).padStart(2,'0')+'</span></div><div class="dish-copy"><div class="dish-note">'+note+'</div><h4>'+name+'</h4></div></article>').join('');}
+else{count.textContent=String(menu.items.length).padStart(2,'0')+' selections';grid.className=key==='drinks'?'grid drinks-grid':'grid';grid.innerHTML=menu.items.map(([name,note,src],i)=>'<article class="dish" style="animation-delay:'+(i*55)+'ms"><img src="'+src+'" alt="'+name+'" loading="lazy" onerror="this.onerror=null;'+(key==='drinks'?'this.style.display=\'none\'':'this.src=\''+photos.feast+'\'')+'"><div class="dish-top"><span class="dish-index">'+String(i+1).padStart(2,'0')+'</span></div><div class="dish-copy"><div class="dish-note">'+note+'</div><h4>'+name+'</h4></div></article>').join('');}
 document.querySelectorAll('.tab').forEach(btn=>{const active=btn.dataset.tab===key;btn.setAttribute('aria-selected',String(active));btn.tabIndex=active?0:-1});}
 document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>showMenu(btn.dataset.tab)));
 document.querySelector('.tabs').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;const tabs=[...document.querySelectorAll('.tab')],i=tabs.indexOf(document.activeElement),next=(i+(e.key==='ArrowRight'?1:4))%5;tabs[next].focus();tabs[next].click()});
