@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17140f"><meta name="description" content="The Dining Room — good food, good company.">
+<title>The Dining Room | Food Menu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f4eee3;--muted:#c7bca9;--gold:#d9b879;--night:#17140f;--panel:#211d17}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--night);color:var(--cream);font-family:'DM Sans',sans-serif}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#51412b 0%,#211b13 38%,#15130f 78%)}
+.page{width:min(1440px,100%);margin:auto;padding:clamp(18px,3vw,42px) clamp(16px,4vw,58px) 24px}
+.masthead{text-align:center;padding:4px 0 22px}.overline{font-size:10px;font-weight:700;letter-spacing:.38em;text-transform:uppercase;color:var(--gold)}
+h1{font:600 clamp(42px,6vw,76px)/1.02 'Playfair Display',serif;margin:12px 0 9px}.tagline{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+.rule{margin:16px auto 0;color:var(--gold);font-size:12px}.rule:before,.rule:after{content:"";display:inline-block;vertical-align:middle;height:1px;width:70px;margin:0 12px;background:linear-gradient(90deg,transparent,var(--gold))}
+.tabs{display:flex;justify-content:center;gap:5px;margin:0 auto 24px;padding:6px;border:1px solid #d9b87945;border-radius:999px;width:max-content;max-width:100%;background:#110f0b99}
+.tab{border:0;background:transparent;color:#c8bca9;padding:13px clamp(15px,2.8vw,34px);border-radius:999px;font:600 10px 'DM Sans';letter-spacing:.13em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+.tab[aria-selected=true]{background:linear-gradient(135deg,#e5c98f,#b18b51);color:#21190e;box-shadow:0 5px 20px #0005}
+.intro{display:grid;grid-template-columns:1.1fr .9fr;min-height:165px;overflow:hidden;border:1px solid #ffffff20;border-radius:18px;background:#211c15;margin-bottom:25px;box-shadow:0 20px 60px #0003}
+.intro-copy{padding:clamp(22px,4vw,40px);display:flex;flex-direction:column;justify-content:center}.intro-kicker{color:var(--gold);font-size:9px;letter-spacing:.28em;text-transform:uppercase;font-weight:700}
+.intro h2{font:600 clamp(28px,4vw,43px)/1.1 'Playfair Display';margin:10px 0 8px}.intro p{color:var(--muted);font-size:13px;line-height:1.6;margin:0;max-width:430px}
+.intro-photo{min-height:165px;position:relative}.intro-photo img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;filter:saturate(.86)}.intro-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#211c15 0%,transparent 45%)}
+.section-title{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:0 2px 15px}.section-title h3{font:600 clamp(25px,3vw,34px) 'Playfair Display';margin:0}.section-title span{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.drink-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.drink-category{position:relative;isolation:isolate;overflow:hidden;min-height:245px;border:1px solid #d9b87955;border-radius:15px;background:#211c15;box-shadow:0 14px 34px #0004;animation:appear .42s both}.drink-category:before{content:"";position:absolute;inset:0;z-index:-2;background-image:var(--drink-image);background-size:cover;background-position:center;transition:transform .7s}.drink-category:hover:before{transform:scale(1.045)}.drink-category:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#100e0bf2 0%,#100e0bce 48%,#100e0b70 100%),linear-gradient(0deg,#100e0b80,transparent)}.drink-content{position:relative;padding:23px 24px;min-height:245px;display:flex;flex-direction:column;justify-content:flex-end}.drink-category h4{font:600 25px/1.1 "Playfair Display",serif;color:var(--gold);margin:0 0 14px;letter-spacing:.04em}.drink-list{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px}.drink-item{color:var(--cream);font-size:14px;font-weight:500;padding:6px 0;border-bottom:1px solid #ffffff25;text-shadow:0 1px 8px #000}.drink-category.mixers{grid-column:1/-1;min-height:210px}.drink-category.mixers .drink-content{min-height:210px}.drink-category.mixers .drink-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dish{position:relative;min-height:220px;aspect-ratio:1.2/1;border-radius:14px;overflow:hidden;background:#2a241b;border:1px solid #ffffff1b;isolation:isolate;box-shadow:0 12px 30px #0002;animation:appear .42s both}
+.dish img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .7s cubic-bezier(.2,.7,.2,1);filter:saturate(.92) contrast(1.02)}\n.drinks-grid .dish{background:#211c15}.drinks-grid .dish img{object-fit:contain;padding:14px;box-sizing:border-box;filter:saturate(1.08) contrast(1.06)}
+.dish:hover img{transform:scale(1.06)}.dish:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#100e0bf2 0%,#100e0b82 43%,#100e0b05 78%)}
+.dish-top{position:absolute;top:12px;left:13px;right:13px;display:flex;justify-content:space-between}.dish-index{font-size:9px;letter-spacing:.16em;color:#fff;background:#0f0d0a75;border:1px solid #ffffff40;border-radius:30px;padding:6px 9px;backdrop-filter:blur(8px)}
+.dish-copy{position:absolute;left:16px;right:13px;bottom:16px}.dish-note{font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}.dish h4{font:600 clamp(19px,2vw,25px)/1.12 'Playfair Display';margin:0;text-shadow:0 2px 12px #0009}
+.footer{text-align:center;color:#8d806c;font-size:9px;letter-spacing:.25em;text-transform:uppercase;margin:25px 0 0}.footer b{color:var(--gold);font-weight:400;padding:0 8px}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.dish{min-height:190px}}
+@media(max-width:620px){.page{padding:22px 14px}.masthead{padding-bottom:18px}.tabs{margin-bottom:18px;gap:2px;padding:4px}.tab{padding:11px 12px;font-size:8px;letter-spacing:.08em}.intro{grid-template-columns:1fr}.intro-copy{padding:22px}.intro-photo{min-height:125px;order:-1}.intro-photo:after{background:linear-gradient(0deg,#211c15 0%,transparent 75%)}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.drink-groups{grid-template-columns:1fr;gap:11px}.drink-category,.drink-content{min-height:220px}.drink-content{padding:19px}.drink-category h4{font-size:23px}.drink-list{grid-template-columns:1fr 1fr;gap:6px 12px}.drink-item{font-size:13px}.drink-category.mixers{grid-column:auto;min-height:245px}.drink-category.mixers .drink-content{min-height:245px}.drink-category.mixers .drink-list{grid-template-columns:repeat(2,minmax(0,1fr))}.tabs{overflow-x:auto;justify-content:flex-start;width:100%;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.dish{min-height:165px;aspect-ratio:1/1}.dish-copy{left:12px;bottom:13px}.dish h4{font-size:18px}.dish-note{font-size:8px}}
+@media(orientation:landscape) and (min-width:650px){.page{width:100%;max-width:none;padding:10px 26px 12px}.masthead{padding:0 0 10px}.overline{font-size:8px}h1{font-size:clamp(30px,4.2vw,48px);margin:4px 0}.tagline{font-size:8px}.rule{margin:7px auto 0}.tabs{margin:0 auto 12px;padding:4px}.tab{padding:9px 24px;font-size:9px}.intro{min-height:104px;max-height:104px;margin-bottom:13px}.intro-copy{padding:14px 24px}.intro-kicker{font-size:8px}.intro h2{font-size:clamp(22px,2.6vw,32px);margin:5px 0}.intro p{font-size:10px}.intro-photo{min-height:104px}.section-title{margin-bottom:9px}.section-title h3{font-size:24px}.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.dish{min-height:0;aspect-ratio:1.55/1;border-radius:10px}.dish-copy{left:12px;bottom:11px}.dish-note{font-size:8px;margin-bottom:4px}.dish h4{font-size:clamp(16px,1.6vw,21px)}.dish-top{top:8px;left:9px;right:9px}.dish-index{font-size:8px;padding:4px 7px}.footer{margin-top:12px;font-size:8px}}
+@media(orientation:landscape) and (min-width:650px) and (max-height:520px){.page{padding:7px 20px}.masthead{padding-bottom:6px}h1{font-size:30px}.rule{display:none}.tabs{margin-bottom:8px}.intro{min-height:78px;max-height:78px;margin-bottom:9px}.intro-photo{min-height:78px}.intro-copy{padding:9px 18px}.intro h2{font-size:22px}.section-title{margin-bottom:6px}.dish{aspect-ratio:1.8/1}.dish h4{font-size:16px}.footer{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+#asset-preloader{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;background:radial-gradient(ellipse at 50% 25%,#51412b 0%,#211b13 42%,#15130f 100%);transition:opacity .45s ease,visibility .45s ease}#asset-preloader.finished{opacity:0;visibility:hidden}.preload-brand{font-size:10px;letter-spacing:.35em;color:var(--gold);font-weight:700}.preload-title{font:600 30px "Playfair Display",serif;color:var(--cream)}.preload-track{width:min(260px,65vw);height:3px;background:#ffffff25;border-radius:9px;overflow:hidden}.preload-track span{display:block;width:0;height:100%;background:var(--gold);transition:width .2s}#preload-status{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}body:not(.assets-ready) #site-content{visibility:hidden}</style></head>
+<body><div id="asset-preloader" role="status" aria-live="polite"><div class="preload-brand">THE DINING ROOM</div><div class="preload-title">Preparing your table</div><div class="preload-track"><span id="preload-progress"></span></div><div id="preload-status">Loading menu images · 0%</div></div><main class="page" id="site-content" aria-hidden="true">
+<header class="masthead"><div class="overline">A little something for every appetite</div><h1>The Dining Room</h1><div class="tagline">Good food · Good company</div><div class="rule">✦</div></header>
+<nav class="tabs" role="tablist" aria-label="Menu categories">
+<button class="tab" role="tab" aria-controls="menu-panel" aria-selected="true" data-tab="starters">Starters</button>
+<button class="tab" role="tab" aria-controls="menu-panel" aria-selected="false" data-tab="main">Main Course</button>
+<button class="tab" role="tab" aria-controls="menu-panel" aria-selected="false" data-tab="sides">Accompaniments</button>
+<button class="tab" role="tab" aria-controls="menu-panel" aria-selected="false" data-tab="desserts">Desserts</button>
+<button class="tab" role="tab" aria-controls="menu-panel" aria-selected="false" data-tab="drinks">Drinks</button>
+</nav>
+<section id="menu-panel" role="tabpanel" aria-live="polite">
+<div class="intro"><div class="intro-copy"><div class="intro-kicker">From our kitchen</div><h2 id="hero-title">A perfect start.</h2><p id="hero-copy">A selection of delicious bites, made for sharing and savouring.</p></div><div class="intro-photo"><img id="hero-image" src="https://www.satrangfoods.com/assets/img/gallery/pind/b14.jpg" alt="Punjabi kebab and tandoori starter platter" onerror="this.onerror=null;this.src='https://static.wixstatic.com/media/54ac98_a7b1be1fe907472a965b0bd2f072c0e2~mv2.jpg/v1/fill/w_640%2Ch_408%2Cal_c%2Cq_80%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/54ac98_a7b1be1fe907472a965b0bd2f072c0e2~mv2.jpg'"></div></div>
+<div class="section-title"><h3 id="section-title">Starters</h3><span id="section-count">06 selections</span></div><div class="grid" id="menu-grid"></div>
+</section><footer class="footer">Prepared with care <b>✦</b> Served with warmth</footer></main>
+<script>
+const photos={
+ feast:'https://d17df4wezm00f0.cloudfront.net/blog/best-indian-curry-recipes/hero.webp',
+ punjabi:'https://www.satrangfoods.com/assets/img/gallery/pind/b14.jpg',
+ spread:'https://tb-static.uber.com/prod/image-proc/processed_images/56568e6511b4e2ff71c3d08c266d94c8/fb86662148be855d931b37d6c1e5fcbe.jpeg',
+ curry:'https://shrisagar.com/assets/images/menu-list/north-indian-curry-menu-mob.webp',
+ thali:'https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy%2Cf_auto%2Cq_auto%2Cw_300%2Ch_300%2Cc_fit/FOOD_CATALOG/IMAGES/CMS/2025/5/23/3584725f-724b-43e3-877e-7ccfd7e75cdf_eb67453d-2e91-4e9c-940e-acd8bb4294fe.jpg',
+ paneer:'https://b.zmtcdn.com/data/pictures/1/1400171/0c3e57ac3b42cd1f0ed0e47d76c04138.jpg',
+ fish:'https://img.youtube.com/vi/IbU8vqnrDQM/maxresdefault.jpg',
+ gulab:'https://www.myindianproducts.com/images/travel/food/gulab-jamun-madhya-pradesh.webp',
+ roti:'https://nanikitchens.com/wp-content/uploads/2025/05/chapati-1.jpg',
+ rice:'https://assets.cookfood.net/product_410_8223.jpg',
+ paratha:'https://framerusercontent.com/images/DToGb12YVaeIvbMT4jCAE6Qu8z4.jpg?height=1080&width=1080',
+ salad:'https://freshggies.in/cdn/shop/files/Kachumber_Salad_Cuts_FGEXCCUT10_b0a5039d-b53c-4204-ba5a-07f902a529b5.webp?v=1745379744'
+};
+const menus={
+ starters:{title:'Starters',hero:'A perfect start.',copy:'A selection of delicious bites, made for sharing and savouring.',photo:'https://www.satrangfoods.com/assets/img/gallery/pind/b14.jpg',items:[
+ ['Dal-Palak Vada','Crisp lentil & spinach fritters','https://commons.wikimedia.org/wiki/Special:FilePath/PalakVada.jpg'],
+ ['Amritsari Fish Tikka','Punjabi-style spiced fish','https://commons.wikimedia.org/wiki/Special:FilePath/Amritsari_Fried_Fish.JPG'],
+ ['Chilli Chicken Dry','A bold, fiery favourite','https://chefsrhere.com/cdn/shop/files/chillicknf.png?v=1769032181&width=1100'],
+ ['Chana Chaat','Tangy chickpeas with fresh crunch','https://cf-img-a-in.tosshub.com/sites/visualstory/wp/2023/12/chana-chaat-with-yogurt.jpg?size=%2A%3A900'],
+ ['Paneer Tikka','Smoky, tandoor-kissed paneer','https://phoranmasala.com/cdn/shop/articles/paneer-tikka-vegetarian-grilling-delight.png?v=1772823886'],
+ ['Chips and Dip','A classic crunchy snack','https://commons.wikimedia.org/wiki/Special:FilePath/Chips_and_tomato_dip.jpg']
+ ]},
+ main:{title:'Main Course',hero:'The heart of the table.',copy:'Comforting favourites and hearty classics, made to bring everyone together.',photo:'https://d17df4wezm00f0.cloudfront.net/blog/best-indian-curry-recipes/hero.webp',items:[
+ ['Rara Meat','Punjabi mutton & keema curry','https://images.hindustantimes.com/rf/image_size_640x362/HT/p2/2017/05/20/Pictures/_e653b2cc-3d61-11e7-99bd-b9a47f5fadca.jpg'],
+ ['Dal Makhni','Creamy black lentils, slow simmered','https://hospitalitycareerprofile.com/uploads/images/202605/image_1200x800_69f871f4e248e.webp'],
+ ['Saag','A comforting seasonal green classic','https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/food_pics_v2/medium/sarson_da_saag.jpg'],
+ ['Gobhi Aloo','Homestyle cauliflower & potato','https://www.indianweekender.co.nz/hubfs/WhatsApp%20Image%202026-09-16%20at%2011.39.44%20AM.jpeg'],
+ ['Kadhi Paneer','A rich, comforting paneer curry','https://commons.wikimedia.org/wiki/Special:FilePath/Kadhai_paneer.jpg']
+ ]},
+ sides:{title:'Accompaniments',hero:'The perfect companions.',copy:'Freshly prepared favourites to complete your meal.',photo:photos.thali,items:[
+ ['Rice','Steamed, fluffy & fragrant','https://images.unsplash.com/photo-1516684732162-798a0062be99?auto=format&fit=crop&w=1000&q=85'],
+ ['Roti','Freshly made Indian flatbread','https://commons.wikimedia.org/wiki/Special:FilePath/Chapati.jpg'],
+ ['Malabar Paratha','Flaky, layered & golden','https://www.whiskaffair.com/wp-content/uploads/2020/04/Kerala-Parotta-1.jpg'],
+ ['Salad','Fresh, crisp & colourful','https://snapcalorie-webflow-website.s3.us-east-2.amazonaws.com/media/recipe_pics_v2/medium/tomato_onion_and_cucumber_kachumber.jpg']
+ ]},
+ desserts:{title:'Desserts',hero:'A sweet finish.',copy:'A little indulgence to finish your meal on the sweetest note.',photo:photos.gulab,items:[
+ ['Gulab Jamun','Soft, syrup-soaked indulgence','https://commons.wikimedia.org/wiki/Special:FilePath/Bowl_of_Gulab_Jamuns.jpg'],
+ ['Cake','A celebratory slice of something sweet','https://akm-img-a-in.tosshub.com/indiatoday/images/story/202512/gjy-023049128-16x9_0.jpg?VersionId=b9qITzii_ffyVwUDqjacphkfS0RBziF9']
+ ]},
+ drinks:{title:'Drinks Menu',hero:'Raise a glass.',copy:'Whisky, spirits, wine and refreshing mixers for the table.',photo:'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1200&q=85',items:[
+ ['The Singleton','WHISKY','https://raw.githubusercontent.com/sikkaaryan/dining-menu/main/public/images/drinks/01_Singleton.PNG'],
+ ['Jameson','WHISKY','https://raw.githubusercontent.com/sikkaaryan/dining-menu/main/public/images/drinks/02_Jameson.PNG'],
+ ['Johnnie Walker Black Label','WHISKY','https://raw.githubusercontent.com/sikkaaryan/dining-menu/main/public/images/drinks/03_Johnnie_Walker_Black_Label.png'],
+ ['Absolut','VODKA','https://raw.githubusercontent.com/sikkaaryan/dining-menu/main/public/images/drinks/04_Absolut.png'],
+ ['Stranger & Sons','GIN','https://raw.githubusercontent.com/sikkaaryan/dining-menu/main/public/images/drinks/05_Stranger_and_Sons.png'],
+ ['Sula White','WHITE WINE','https://raw.githubusercontent.com/sikkaaryan/dining-menu/main/public/images/drinks/06_Sula_White.png'],
+ ['Refosk Red Wine','RED WINE','https://raw.githubusercontent.com/sikkaaryan/dining-menu/main/public/images/drinks/07_Refosk_Red_Wine.png'],
+ ['Thums Up','MIXER','https://raw.githubusercontent.com/sikkaaryan/dining-menu/main/public/images/drinks/08_Thums_Up.png'],
+ ['Tonic Water','SCHWEPPES · CAN','https://raw.githubusercontent.com/sikkaaryan/dining-menu/main/public/images/drinks/09_Schweppes_Tonic_Water.png'],
+ ['Soda','MIXER · CAN','https://raw.githubusercontent.com/sikkaaryan/dining-menu/main/public/images/drinks/10_Soda.png'],
+ ['Water','MIXER · CAN','https://raw.githubusercontent.com/sikkaaryan/dining-menu/main/public/images/drinks/11_Water.png'],
+ ['Sprite','MIXER · CAN','https://raw.githubusercontent.com/sikkaaryan/dining-menu/main/public/images/drinks/12_Sprite.png'],
+ ['Diet Coke','MIXER · CAN','https://raw.githubusercontent.com/sikkaaryan/dining-menu/main/public/images/drinks/13_Diet_Coke.png'],
+ ['Red Bull','ENERGY DRINK · CAN','https://raw.githubusercontent.com/sikkaaryan/dining-menu/main/public/images/drinks/14_Red_Bull.png'],
+ ['Ginger Ale','SCHWEPPES · CAN','https://raw.githubusercontent.com/sikkaaryan/dining-menu/main/public/images/drinks/15_Schweppes_Ginger_Ale.png'],
+ ['Virgin Mojito','MOCKTAIL','https://raw.githubusercontent.com/sikkaaryan/dining-menu/main/public/images/drinks/16_Virgin_Mojito.png']
+ ]}
+};
+const grid=document.getElementById('menu-grid'),title=document.getElementById('section-title'),count=document.getElementById('section-count');
+const heroTitle=document.getElementById('hero-title'),heroCopy=document.getElementById('hero-copy'),heroImage=document.getElementById('hero-image');
+function showMenu(key){const menu=menus[key];title.textContent=menu.title;heroTitle.textContent=menu.hero;heroCopy.textContent=menu.copy;heroImage.src=menu.photo;
+if(menu.groups){const total=menu.groups.reduce((n,g)=>n+g[1].length,0);count.textContent=String(total).padStart(2,'0')+' selections';grid.className='drink-groups';grid.innerHTML=menu.groups.map(([group,items,image],i)=>'<section class="drink-category '+(group==='Mixers'?'mixers':'')+'" style="--drink-image:url(\''+image+'\');animation-delay:'+(i*65)+'ms"><div class="drink-content"><h4>'+group+'</h4><div class="drink-list">'+items.map(item=>'<div class="drink-item">'+item+'</div>').join('')+'</div></div></section>').join('');}
+else{count.textContent=String(menu.items.length).padStart(2,'0')+' selections';grid.className=key==='drinks'?'grid drinks-grid':'grid';grid.innerHTML=menu.items.map(([name,note,src],i)=>'<article class="dish" style="animation-delay:'+(i*55)+'ms"><img src="'+src+'" alt="'+name+'" loading="lazy" onerror="this.onerror=null;'+(key==='drinks'?'this.style.display=\'none\'':'this.src=\''+photos.feast+'\'')+'"><div class="dish-top"><span class="dish-index">'+String(i+1).padStart(2,'0')+'</span></div><div class="dish-copy"><div class="dish-note">'+note+'</div><h4>'+name+'</h4></div></article>').join('');}
+document.querySelectorAll('.tab').forEach(btn=>{const active=btn.dataset.tab===key;btn.setAttribute('aria-selected',String(active));btn.tabIndex=active?0:-1});}
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>showMenu(btn.dataset.tab)));
+document.querySelector('.tabs').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;const tabs=[...document.querySelectorAll('.tab')],i=tabs.indexOf(document.activeElement),next=(i+(e.key==='ArrowRight'?1:4))%5;tabs[next].focus();tabs[next].click()});
+showMenu('starters');
+(async function preloadEveryMenuImage(){const overlay=document.getElementById('asset-preloader');const site=document.getElementById('site-content');const bar=document.getElementById('preload-progress');const status=document.getElementById('preload-status');const urls=[...new Set(Object.values(menus).flatMap(menu=>[menu.photo,...(menu.items||[]).map(item=>item[2]),...(menu.groups||[]).map(group=>group[2])]).filter(Boolean))];let completed=0,failed=[];const update=()=>{const pct=Math.round(completed/urls.length*100);bar.style.width=pct+'%';status.textContent='Loading menu images · '+pct+'%';};await Promise.all(urls.map(url=>new Promise(resolve=>{const img=new Image();let settled=false;const finish=ok=>{if(settled)return;settled=true;if(!ok)failed.push(url);completed++;update();resolve();};const timeout=setTimeout(()=>finish(false),15000);img.onload=()=>{clearTimeout(timeout);finish(true);};img.onerror=()=>{clearTimeout(timeout);finish(false);};img.src=url;})));site.setAttribute('aria-hidden','false');overlay.classList.add('finished');document.body.classList.add('assets-ready');if(failed.length)console.warn('Menu images that could not be loaded:',failed);setTimeout(()=>overlay.remove(),500);})();
+</script></body></html>
