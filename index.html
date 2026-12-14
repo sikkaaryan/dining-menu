@@ -35,8 +35,8 @@ h1{font:600 clamp(42px,6vw,76px)/1.02 'Playfair Display',serif;margin:12px 0 9px
 @media(orientation:landscape) and (min-width:650px){.page{width:100%;max-width:none;padding:10px 26px 12px}.masthead{padding:0 0 10px}.overline{font-size:8px}h1{font-size:clamp(30px,4.2vw,48px);margin:4px 0}.tagline{font-size:8px}.rule{margin:7px auto 0}.tabs{margin:0 auto 12px;padding:4px}.tab{padding:9px 24px;font-size:9px}.intro{min-height:104px;max-height:104px;margin-bottom:13px}.intro-copy{padding:14px 24px}.intro-kicker{font-size:8px}.intro h2{font-size:clamp(22px,2.6vw,32px);margin:5px 0}.intro p{font-size:10px}.intro-photo{min-height:104px}.section-title{margin-bottom:9px}.section-title h3{font-size:24px}.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.dish{min-height:0;aspect-ratio:1.55/1;border-radius:10px}.dish-copy{left:12px;bottom:11px}.dish-note{font-size:8px;margin-bottom:4px}.dish h4{font-size:clamp(16px,1.6vw,21px)}.dish-top{top:8px;left:9px;right:9px}.dish-index{font-size:8px;padding:4px 7px}.footer{margin-top:12px;font-size:8px}}
 @media(orientation:landscape) and (min-width:650px) and (max-height:520px){.page{padding:7px 20px}.masthead{padding-bottom:6px}h1{font-size:30px}.rule{display:none}.tabs{margin-bottom:8px}.intro{min-height:78px;max-height:78px;margin-bottom:9px}.intro-photo{min-height:78px}.intro-copy{padding:9px 18px}.intro h2{font-size:22px}.section-title{margin-bottom:6px}.dish{aspect-ratio:1.8/1}.dish h4{font-size:16px}.footer{margin-top:8px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
-</style></head>
-<body><main class="page">
+#asset-preloader{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;background:radial-gradient(ellipse at 50% 25%,#51412b 0%,#211b13 42%,#15130f 100%);transition:opacity .45s ease,visibility .45s ease}#asset-preloader.finished{opacity:0;visibility:hidden}.preload-brand{font-size:10px;letter-spacing:.35em;color:var(--gold);font-weight:700}.preload-title{font:600 30px "Playfair Display",serif;color:var(--cream)}.preload-track{width:min(260px,65vw);height:3px;background:#ffffff25;border-radius:9px;overflow:hidden}.preload-track span{display:block;width:0;height:100%;background:var(--gold);transition:width .2s}#preload-status{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}body:not(.assets-ready) #site-content{visibility:hidden}</style></head>
+<body><div id="asset-preloader" role="status" aria-live="polite"><div class="preload-brand">THE DINING ROOM</div><div class="preload-title">Preparing your table</div><div class="preload-track"><span id="preload-progress"></span></div><div id="preload-status">Loading menu images · 0%</div></div><main class="page" id="site-content" aria-hidden="true">
 <header class="masthead"><div class="overline">A little something for every appetite</div><h1>The Dining Room</h1><div class="tagline">Good food · Good company</div><div class="rule">✦</div></header>
 <nav class="tabs" role="tablist" aria-label="Menu categories">
 <button class="tab" role="tab" aria-controls="menu-panel" aria-selected="true" data-tab="starters">Starters</button>
@@ -91,8 +91,8 @@ const menus={
  ['Cake','A celebratory slice of something sweet','https://akm-img-a-in.tosshub.com/indiatoday/images/story/202512/gjy-023049128-16x9_0.jpg?VersionId=b9qITzii_ffyVwUDqjacphkfS0RBziF9']
  ]},
  drinks:{title:'Drinks Menu',hero:'Raise a glass.',copy:'Whisky, spirits, wine and refreshing mixers for the table.',photo:'https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1200&q=85',items:[
- ['The Singleton','WHISKY','https://www.nicepng.com/png/detail/120-1201947_the-singleton-12-years-of-age-whisky-singleton.png'],
- ['Jameson','WHISKY','https://www.pngkey.com/png/detail/195-1958224_jameson-irish-whiskey-700ml-bottle-jameson-irish-whiskey.png'],
+ ['The Singleton','WHISKY','https://www.nicepng.com/png/detail/294-2943745_scotch-png.png'],
+ ['Jameson','WHISKY','https://www.kindpng.com/picc/m/162-1624071_jameson-bottle-png-jameson-irish-whisky-750ml-transparent.png'],
  ['Johnnie Walker Black Label','WHISKY','https://boozezone1.com/cdn/shop/files/JohnnieWalkerBlackLabel.webp?v=1777839372&width=1946'],
  ['Absolut','VODKA','https://www-leshop-ch-cld-res.cloudinary.com/image/upload/w_1000%2Ch_1000%2Cd_mo-default-product-detail.png%2Cc_pad%2Cg_center%2Cfl_lossy%2Cb_rgb%3Afff/f_auto/e_unsharp_mask%3A99/q_auto/v2/prod/catalog/product/product-9233.png'],
  ['Stranger & Sons','GIN','https://cdn.tasteatlas.com/images/products/199b538a-ca3c-4287-8a71-4c3e5835bd23.jpg?mw=670'],
@@ -105,7 +105,7 @@ const menus={
  ['Sprite','MIXER · CAN','https://m.media-amazon.com/images/I/71f5DwXAbZL._SL1500_.jpg'],
  ['Diet Coke','MIXER · CAN','https://136957708.cdn6.editmysite.com/uploads/1/3/6/9/136957708/H4R6IT4MWG5HTWH4TCBBEMJH.jpeg'],
  ['Red Bull','ENERGY DRINK · CAN','https://m.media-amazon.com/images/I/51rvlyWROuL.jpg'],
- ['Ginger Ale','SCHWEPPES · CAN','https://www.jiomart.com/images/product/original/rvvju1j8qm/schweppes-dry-ginger-ale-300-ml-product-images-orvvju1j8qm-p604889765-0-202309272058.jpg?im=Resize%3D%281000%2C1000%29'],
+ ['Ginger Ale','SCHWEPPES · CAN','https://www.pngkit.com/png/detail/83-831826_schweppes-canada-dry-ginger-ale.png'],
  ['Virgin Mojito','MOCKTAIL','https://orders.popskitchen.in/chinese/storage/sites/6/2024/09/image-33.png']
  ]}
 };
@@ -118,4 +118,5 @@ document.querySelectorAll('.tab').forEach(btn=>{const active=btn.dataset.tab===k
 document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>showMenu(btn.dataset.tab)));
 document.querySelector('.tabs').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;const tabs=[...document.querySelectorAll('.tab')],i=tabs.indexOf(document.activeElement),next=(i+(e.key==='ArrowRight'?1:4))%5;tabs[next].focus();tabs[next].click()});
 showMenu('starters');
+(async function preloadEveryMenuImage(){const overlay=document.getElementById('asset-preloader');const site=document.getElementById('site-content');const bar=document.getElementById('preload-progress');const status=document.getElementById('preload-status');const urls=[...new Set(Object.values(menus).flatMap(menu=>[menu.photo,...(menu.items||[]).map(item=>item[2]),...(menu.groups||[]).map(group=>group[2])]).filter(Boolean))];let completed=0,failed=[];const update=()=>{const pct=Math.round(completed/urls.length*100);bar.style.width=pct+'%';status.textContent='Loading menu images · '+pct+'%';};await Promise.all(urls.map(url=>new Promise(resolve=>{const img=new Image();img.onload=()=>{completed++;update();resolve();};img.onerror=()=>{failed.push(url);completed++;update();resolve();};img.src=url;})));site.setAttribute('aria-hidden','false');overlay.classList.add('finished');document.body.classList.add('assets-ready');if(failed.length)console.warn('Menu images that could not be loaded:',failed);setTimeout(()=>overlay.remove(),500);})();
 </script></body></html>
