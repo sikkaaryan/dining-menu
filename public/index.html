@@ -132,8 +132,6 @@ grid.innerHTML=menu.items.map(([name,note,src],i)=>`<article class="dish" style=
 }
 document.querySelectorAll('.tab').forEach(btn=>{const active=btn.dataset.tab===key;btn.setAttribute('aria-selected',String(active));btn.tabIndex=active?0:-1});
 }
-document.querySelectorAll('.tab').forEach(btn=>{const active=btn.dataset.tab===key;btn.setAttribute('aria-selected',String(active));btn.tabIndex=active?0:-1});}
-document.querySelectorAll('.tab').forEach(btn=>{const active=btn.dataset.tab===key;btn.setAttribute('aria-selected',String(active));btn.tabIndex=active?0:-1});}
 document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>showMenu(btn.dataset.tab)));
 document.querySelector('.tabs').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;const tabs=[...document.querySelectorAll('.tab')],i=tabs.indexOf(document.activeElement),next=(i+(e.key==='ArrowRight'?1:4))%5;tabs[next].focus();tabs[next].click()});
 showMenu('starters');
