@@ -28,7 +28,7 @@ h1{font:600 clamp(42px,6vw,76px)/1.02 'Playfair Display',serif;margin:12px 0 9px
 .dish:hover img{transform:scale(1.06)}.dish:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#100e0bf2 0%,#100e0b82 43%,#100e0b05 78%)}
 .dish-top{position:absolute;top:12px;left:13px;right:13px;display:flex;justify-content:space-between}.dish-index{font-size:9px;letter-spacing:.16em;color:#fff;background:#0f0d0a75;border:1px solid #ffffff40;border-radius:30px;padding:6px 9px;backdrop-filter:blur(8px)}
 .dish-copy{position:absolute;left:16px;right:13px;bottom:16px}.dish-note{font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}.dish h4{font:600 clamp(19px,2vw,25px)/1.12 'Playfair Display';margin:0;text-shadow:0 2px 12px #0009}
-.footer{text-align:center;color:#8d806c;font-size:9px;letter-spacing:.25em;text-transform:uppercase;margin:25px 0 0}.footer b{color:var(--gold);font-weight:400;padding:0 8px}
+.awake-toggle{position:fixed;right:16px;bottom:16px;z-index:1000;display:flex;align-items:center;gap:9px;padding:11px 14px;border:1px solid #d9b87988;border-radius:999px;background:#17140feF;color:var(--cream);font:700 9px "DM Sans",sans-serif;letter-spacing:.12em;box-shadow:0 8px 26px #0008;cursor:pointer;backdrop-filter:blur(12px)}.awake-toggle[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:#2b2419f2}.awake-indicator{width:7px;height:7px;border-radius:50%;background:#8d806c;box-shadow:0 0 0 3px #8d806c22}.awake-toggle[aria-pressed=true] .awake-indicator{background:#8bd49a;box-shadow:0 0 0 3px #8bd49a28,0 0 10px #8bd49a88}@media(max-width:620px){.awake-toggle{right:10px;bottom:10px;padding:10px 12px;font-size:8px}}.footer{text-align:center;color:#8d806c;font-size:9px;letter-spacing:.25em;text-transform:uppercase;margin:25px 0 0}.footer b{color:var(--gold);font-weight:400;padding:0 8px}
 @keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.dish{min-height:190px}}
 @media(max-width:620px){.page{padding:22px 14px}.masthead{padding-bottom:18px}.tabs{margin-bottom:18px;gap:2px;padding:4px}.tab{padding:11px 12px;font-size:8px;letter-spacing:.08em}.intro{grid-template-columns:1fr}.intro-copy{padding:22px}.intro-photo{min-height:125px;order:-1}.intro-photo:after{background:linear-gradient(0deg,#211c15 0%,transparent 75%)}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.drink-section-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.drink-subtabs{width:100%;gap:5px;margin-bottom:14px}.drink-subtab{flex:1;padding:12px 8px;font-size:9px;letter-spacing:.07em}.drinks-sections{gap:23px}.drink-section-heading{margin-bottom:10px}.drink-section-heading h3{font-size:24px}.drink-groups{grid-template-columns:1fr;gap:11px}.drink-category,.drink-content{min-height:220px}.drink-content{padding:19px}.drink-category h4{font-size:23px}.drink-list{grid-template-columns:1fr 1fr;gap:6px 12px}.drink-item{font-size:13px}.drink-category.mixers{grid-column:auto;min-height:245px}.drink-category.mixers .drink-content{min-height:245px}.drink-category.mixers .drink-list{grid-template-columns:repeat(2,minmax(0,1fr))}.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));overflow:visible;justify-content:initial;align-items:center;width:100%;border-radius:18px;gap:4px}.tabs::-webkit-scrollbar{display:none}.tab{grid-column:span 2;width:100%;min-width:0;padding:12px 4px;font-size:8px;letter-spacing:.045em;white-space:normal;line-height:1.35}.tab:nth-child(4){grid-column:2/span 2}.tab:nth-child(5){grid-column:4/span 2}.dish{min-height:165px;aspect-ratio:1/1}.dish-copy{left:12px;bottom:13px}.dish h4{font-size:18px}.dish-note{font-size:8px}}
@@ -37,7 +37,7 @@ h1{font:600 clamp(42px,6vw,76px)/1.02 'Playfair Display',serif;margin:12px 0 9px
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 #asset-preloader{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;background:radial-gradient(ellipse at 50% 25%,#51412b 0%,#211b13 42%,#15130f 100%);transition:opacity .45s ease,visibility .45s ease}#asset-preloader.finished{opacity:0;visibility:hidden}.preload-brand{font-size:10px;letter-spacing:.35em;color:var(--gold);font-weight:700}.preload-title{font:600 30px "Playfair Display",serif;color:var(--cream)}.preload-track{width:min(260px,65vw);height:3px;background:#ffffff25;border-radius:9px;overflow:hidden}.preload-track span{display:block;width:0;height:100%;background:var(--gold);transition:width .2s}#preload-status{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}body:not(.assets-ready) #site-content{visibility:hidden}</style></head>
 <body><div id="asset-preloader" role="status" aria-live="polite"><div class="preload-brand">THE DINING ROOM</div><div class="preload-title">Preparing your table</div><div class="preload-track"><span id="preload-progress"></span></div><div id="preload-status">Loading menu images · 0%</div></div><main class="page" id="site-content" aria-hidden="true">
-<header class="masthead"><div class="overline">A little something for every appetite</div><h1>The Dining Room</h1><div class="tagline">Good food · Good company</div><div class="rule">✦</div></header>
+<header class="masthead"><button id="awake-toggle" class="awake-toggle" type="button" aria-pressed="false"><span class="awake-indicator"></span><span id="awake-label">KEEP DISPLAY AWAKE: OFF</span></button><div class="overline">A little something for every appetite</div><h1>The Dining Room</h1><div class="tagline">Good food · Good company</div><div class="rule">✦</div></header>
 <nav class="tabs" role="tablist" aria-label="Menu categories">
 <button class="tab" role="tab" aria-controls="menu-panel" aria-selected="true" data-tab="starters">Starters</button>
 <button class="tab" role="tab" aria-controls="menu-panel" aria-selected="false" data-tab="main">Main Course</button>
@@ -139,6 +139,23 @@ grid.innerHTML=menu.items.map(([name,note,src],i)=>`<article class="dish" style=
 }
 document.querySelectorAll('.tab').forEach(btn=>{const active=btn.dataset.tab===key;btn.setAttribute('aria-selected',String(active));btn.tabIndex=active?0:-1});
 }
+// Keep Display Awake: request a screen wake lock while the visitor leaves this enabled.
+let displayWakeLock=null, keepDisplayAwake=false;
+const awakeButton=document.getElementById('awake-toggle');
+const awakeLabel=document.getElementById('awake-label');
+async function requestDisplayWakeLock(){
+ if(!keepDisplayAwake || !('wakeLock' in navigator)) return;
+ try{displayWakeLock=await navigator.wakeLock.request('screen');displayWakeLock.addEventListener('release',()=>{displayWakeLock=null;});}
+ catch(error){console.warn('Screen wake lock unavailable:',error);}
+}
+awakeButton.addEventListener('click',async()=>{
+ keepDisplayAwake=!keepDisplayAwake;
+ awakeButton.setAttribute('aria-pressed',String(keepDisplayAwake));
+ awakeLabel.textContent='KEEP DISPLAY AWAKE: '+(keepDisplayAwake?'ON':'OFF');
+ if(keepDisplayAwake){await requestDisplayWakeLock();}
+ else if(displayWakeLock){await displayWakeLock.release();displayWakeLock=null;}
+});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&keepDisplayAwake)requestDisplayWakeLock();});
 document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>showMenu(btn.dataset.tab)));
 document.querySelector('.tabs').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;const tabs=[...document.querySelectorAll('.tab')],i=tabs.indexOf(document.activeElement),next=(i+(e.key==='ArrowRight'?1:4))%5;tabs[next].focus();tabs[next].click()});
 showMenu('starters');
